@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsml3x6elh3vo"]
+
+[ext_resource type="Script" uid="uid://dyfvj3rqml1qg" path="res://Scenes/Levels/Procedural Level/room.gd" id="1_ugpsd"]
+
+[node name="Room" type="RigidBody2D"]
+disable_mode = 1
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_ugpsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
