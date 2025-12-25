@@ -21,7 +21,7 @@ func generate():
 		r.queue_free()
 
 	path = null
-
+#gf
 	# Create rooms
 	for i in range(num_rooms):
 		var room = RoomScene.instantiate()
