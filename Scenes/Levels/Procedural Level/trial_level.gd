@@ -2,15 +2,15 @@ extends Node2D
 
 # --- 1. SETTINGS ---
 @export_group("Map Shape")
-@export var h_spread := 400        # How far apart rooms can spawn
-@export var num_rooms := 40        # How many rooms to try to make
+@export var h_spread := 40       # How far apart rooms can spawn
+@export var num_rooms := 20      # How many rooms to try to make
 @export var cull_chance := 0.5     # Chance to delete a room (0.5 = 50%)
 
 @export_group("Tile Settings")
-@export var tile_size := 16        # Pixel size of your tiles
+@export var tile_size := 8      # Pixel size of your tiles
 @export var terrain_set := 0       # The Terrain Set ID from your TileSet
 @export var terrain_id := 0        # The Terrain ID from your TileSet
-@export var hallway_width := 3     # How many tiles wide hallways are
+@export var hallway_width := 4   # How many tiles wide hallways are
 
 @onready var Map: TileMapLayer = $TileMapLayer
 var RoomScene := preload("res://Scenes/Levels/Procedural Level/Room.tscn")
@@ -37,7 +37,7 @@ func generate_level():
 		var room = RoomScene.instantiate()
 		var w = randi_range(4, 10)
 		var h = randi_range(4, 10)
-		var pos = Vector2(randi_range(-h_spread, h_spread), randi_range(-h_spread, h_spread))
+		var pos = Vector2(randi_range(-h_spread, h_spread)*2, randi_range(-h_spread, h_spread))
 		
 		room.make_room(pos, Vector2(w, h) * tile_size)
 		$Room.add_child(room)
